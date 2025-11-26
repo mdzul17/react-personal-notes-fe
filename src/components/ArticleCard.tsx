@@ -9,6 +9,7 @@ import { getPreviewText, formatNumber } from '@/helper/textFormat';
 import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useState } from 'react';
 import { useArticle } from '@/hooks/useArticle';
+import { LoginPromptDialog } from '@/components/LoginPromptDialog';
 
 interface ArticleCardProps {
   article: Article;
@@ -25,6 +26,7 @@ export function ArticleCard({ article, onCommentClick }: ArticleCardProps) {
 
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [likesCount, setLikesCount] = useState<number>(initialLikes);
+  const [showLoginDialog, setShowLoginDialog] = useState<boolean>(false);
 
   useEffect(() => {
     // determine if current user already liked the article
@@ -48,11 +50,8 @@ export function ArticleCard({ article, onCommentClick }: ArticleCardProps) {
     e.stopPropagation();
 
     if (!user) {
-      // simple login prompt for guests
-      const go = window.confirm('You need to be logged in to like articles. Go to login page now?');
-      if (go) {
-        window.location.href = '/auth/login';
-      }
+      // Show custom login dialog for guests
+      setShowLoginDialog(true);
       return;
     }
 
@@ -129,6 +128,12 @@ export function ArticleCard({ article, onCommentClick }: ArticleCardProps) {
           </div>
         </CardFooter>
       </Link>
+      
+      <LoginPromptDialog
+        open={showLoginDialog}
+        onOpenChange={setShowLoginDialog}
+        action="like articles"
+      />
     </Card>
   );
 }
