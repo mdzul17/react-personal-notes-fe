@@ -20,8 +20,12 @@ class ApiService {
     this.axiosInstance.interceptors.response.use(
       (response) => response,
       (error: AxiosError) => {
-        if (error.response?.status === 401) {
-          // Redirect to login if unauthorized
+        // Only redirect to login for 401 on protected routes
+        // Public routes like GET /articles should not redirect
+        const isPublicRoute = error.config?.url?.includes('/articles') && error.config?.method === 'get';
+        
+        if (error.response?.status === 401 && !isPublicRoute) {
+          // Redirect to login if unauthorized on protected routes
           window.location.href = '/auth/login';
         }
         return Promise.reject(error);
