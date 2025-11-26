@@ -48,12 +48,12 @@ export function MainLayout({ children }: MainLayoutProps) {
             ) : (
               <>
                 <Link to="/auth/login" className="cursor-pointer">
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" className="cursor-pointer">
                     Login
                   </Button>
                 </Link>
                 <Link to="/auth/register" className="cursor-pointer">
-                  <Button variant="default" size="sm">
+                  <Button variant="default" size="sm" className="cursor-pointer">
                     Sign Up
                   </Button>
                 </Link>

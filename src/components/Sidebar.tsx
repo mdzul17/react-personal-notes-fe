@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { TrendingUp, Eye } from 'lucide-react';
+import { Heart, Eye } from 'lucide-react';
 import type { Article } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -39,7 +39,7 @@ export function Sidebar({ topArticles = [], topViewed = [], isLoading = false }:
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
-              <TrendingUp className="h-5 w-5" />
+            <Heart className="h-5 w-5 text-pink-600" />
               <span>Top Articles</span>
             </CardTitle>
           </CardHeader>
@@ -50,12 +50,12 @@ export function Sidebar({ topArticles = [], topViewed = [], isLoading = false }:
                 <Link
                   to="/articles/$articleId"
                   params={{ articleId: article.id }}
-                  className="block hover:text-primary transition-colors"
+                className="block hover:text-primary transition-colors cursor-pointer"
                 >
                   <h4 className="font-medium text-sm line-clamp-2 mb-2">{article.title}</h4>
                   <div className="flex items-center space-x-3 text-xs text-muted-foreground">
                     <span className="flex items-center space-x-1">
-                      <TrendingUp className="h-3 w-3" />
+                    <Heart className="h-3 w-3 text-pink-600" />
                       <span>{formatNumber(article._count?.likes || 0)} likes</span>
                     </span>
                     <span>{article.user?.name}</span>
@@ -82,7 +82,7 @@ export function Sidebar({ topArticles = [], topViewed = [], isLoading = false }:
                 <Link
                   to="/articles/$articleId"
                   params={{ articleId: article.id }}
-                  className="block hover:text-primary transition-colors"
+                className="block hover:text-primary transition-colors cursor-pointer"
                 >
                   <h4 className="font-medium text-sm line-clamp-2 mb-2">{article.title}</h4>
                   <div className="flex items-center space-x-3 text-xs text-muted-foreground">
