@@ -1,73 +1,166 @@
-# React + TypeScript + Vite
+# Personal Notes Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern personal notes application built with React, TypeScript, and TanStack Router. This application provides a clean, minimalist interface for creating, reading, updating, and deleting articles with a rich text editor.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ✨ **Authentication**: User registration and login with cookie-based sessions
+- 📝 **Rich Text Editor**: TipTap-powered editor with formatting options
+- 🎨 **Modern UI**: Clean, minimalist design inspired by Medium
+- 📱 **Responsive Design**: Works seamlessly on desktop and mobile devices
+- 🔄 **CRUD Operations**: Full create, read, update, delete functionality for articles
+- 💬 **Comments System**: Comment on articles with like functionality
+- ❤️ **Like System**: Like articles and comments
+- 📊 **Trending Sidebar**: Shows top articles and most viewed content
+- 🎯 **Article Status**: Draft, Published, and Archived states
+- 🔍 **Type Safety**: Full TypeScript support throughout
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **TanStack Router** - Type-safe routing with directory routes
+- **Tailwind CSS** - Utility-first CSS framework
+- **Shadcn UI** - Beautiful, accessible components
+- **TipTap** - Extensible rich text editor
+- **Axios** - HTTP client with cookie support
+- **Lucide React** - Beautiful icon library
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── assets/          # Static files and images
+├── components/      # Reusable UI components
+│   ├── ui/         # Shadcn UI components
+│   └── Layout/     # Layout components
+├── contexts/        # React contexts (Auth, etc.)
+├── helper/          # Helper functions (date format, text format)
+├── hooks/           # Custom hooks (useArticle, useComment, useAuth)
+├── lib/             # Core utilities (API service, utils)
+├── routes/          # TanStack Router directory routes
+│   ├── __root.tsx
+│   ├── index.tsx
+│   ├── auth/
+│   └── articles/
+└── types/           # TypeScript type definitions
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+ installed
+- Backend API running (see backend repository)
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd personal-notes-fe
 ```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Create environment file:
+```bash
+cp .env.example .env
+```
+
+4. Update `.env` with your API URL:
+```env
+VITE_API_BASE_URL=http://localhost:3000/api/v1
+```
+
+5. Start the development server:
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## Features Details
+
+### Authentication
+- User registration with email, username, and password
+- Login with username and password
+- Cookie-based authentication
+- Automatic session management
+
+### Article Management
+- Create articles with rich text editor
+- Edit and update articles
+- Delete articles
+- Set article status (Draft/Published/Archived)
+- View article details with comments
+- Like/unlike articles
+
+### Comments
+- Add comments to articles
+- Edit and delete own comments
+- Like/unlike comments
+- Real-time comment count
+
+### UI Components
+- **ArticleCard**: Displays article preview with metadata
+- **CommentSection**: Manages article comments
+- **Sidebar**: Shows trending and most viewed articles
+- **RichTextEditor**: WYSIWYG editor with formatting toolbar
+- **MainLayout**: Consistent layout with navigation
+
+### Helper Functions
+- `formatDate()` - Relative time formatting
+- `formatFullDate()` - Full date and time formatting
+- `getPreviewText()` - Generate article previews
+- `truncateText()` - Text truncation with ellipsis
+- `formatNumber()` - Format numbers (K, M notation)
+
+## API Integration
+
+The application connects to a backend API with the following endpoints:
+
+- `POST /auth/login` - User login
+- `POST /auth/logout` - User logout
+- `POST /users` - User registration
+- `GET /articles` - Get all articles
+- `POST /articles` - Create article
+- `GET /articles/:id` - Get article by ID
+- `PUT /articles/:id` - Update article
+- `DELETE /articles/:id` - Delete article
+- `POST /articles/:id/like` - Like article
+- `GET /comments/article/:id` - Get article comments
+- `POST /comments` - Create comment
+- `PUT /comments/:id` - Update comment
+- `DELETE /comments/:id` - Delete comment
+
+## Development Notes
+
+- Routes are automatically generated using TanStack Router's file-based routing
+- The `routeTree.gen.ts` file is auto-generated and should not be edited manually
+- All API requests include credentials (cookies) automatically
+- TypeScript strict mode is enabled for better type safety
+- The application uses semantic HTML for better accessibility
+
+## Contributing
+
+1. Create a feature branch from `dev`
+2. Make your changes
+3. Commit with descriptive messages
+4. Push to your branch
+5. Create a Pull Request to `dev`
+
+## License
+
+This project is licensed under the MIT License.
