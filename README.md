@@ -77,7 +77,20 @@ cp .env.example .env
 VITE_API_BASE_URL=http://localhost:3000/api/v1
 ```
 
-5. Start the development server:
+5. **Important:** Configure CORS in your NestJS backend:
+```typescript
+// main.ts
+app.enableCors({
+  origin: 'http://localhost:5173', // Your frontend URL
+  credentials: true, // Required for cookies
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
+  exposedHeaders: ['Set-Cookie'],
+});
+```
+> ⚠️ **Note:** Cannot use wildcard `*` with `credentials: true`. See `tmp/CORS-SETUP-GUIDE.md` for detailed configuration.
+
+6. Start the development server:
 ```bash
 npm run dev
 ```
