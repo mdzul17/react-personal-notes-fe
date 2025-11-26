@@ -29,7 +29,18 @@ function ArticleDetailPage() {
     if (articleId) {
       fetchArticleById(articleId);
       fetchCommentsByArticleId(articleId);
+      
+      // Handle hash navigation for comments
+      if (window.location.hash === '#comments') {
+        setTimeout(() => {
+          const commentsSection = document.getElementById('comments');
+          if (commentsSection) {
+            commentsSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [articleId]);
 
   const handleDelete = async () => {
