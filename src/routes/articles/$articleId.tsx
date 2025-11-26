@@ -82,7 +82,6 @@ function ArticleDetailPage() {
   }
 
   const likesCount = article._count?.likes || 0;
-  const commentsCount = article._count?.comments || comments.length;
   const viewsCount = article.views || 0;
   const isAuthor = user?.id === article.createdBy;
 

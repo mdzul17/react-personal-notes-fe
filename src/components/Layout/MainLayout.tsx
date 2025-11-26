@@ -34,12 +34,12 @@ export function MainLayout({ children }: MainLayoutProps) {
                     Write
                   </Button>
                 </Link>
-                <Link to="/profile">
+                <div>
                   <Button variant="ghost" size="sm">
                     <UserIcon className="mr-2 h-4 w-4" />
                     {user.name}
                   </Button>
-                </Link>
+                </div>
                 <Button variant="ghost" size="sm" onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   Logout

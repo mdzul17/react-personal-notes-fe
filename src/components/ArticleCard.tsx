@@ -27,7 +27,7 @@ export function ArticleCard({ article, onCommentClick }: ArticleCardProps) {
 
   return (
     <Card className="hover:shadow-lg transition-shadow">
-      <Link to={`/articles/${article.id}`} className="block">
+      <Link to="/articles/$articleId" params={{ articleId: article.id }} className="block">
         <CardHeader className="pb-3">
           <div className="flex items-center space-x-3 mb-3">
             <Avatar className="h-8 w-8">

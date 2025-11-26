@@ -48,7 +48,8 @@ export function Sidebar({ topArticles = [], topViewed = [], isLoading = false }:
               <div key={article.id}>
                 {index > 0 && <Separator className="my-4" />}
                 <Link
-                  to={`/articles/${article.id}`}
+                  to="/articles/$articleId"
+                  params={{ articleId: article.id }}
                   className="block hover:text-primary transition-colors"
                 >
                   <h4 className="font-medium text-sm line-clamp-2 mb-2">{article.title}</h4>
@@ -79,7 +80,8 @@ export function Sidebar({ topArticles = [], topViewed = [], isLoading = false }:
               <div key={article.id}>
                 {index > 0 && <Separator className="my-4" />}
                 <Link
-                  to={`/articles/${article.id}`}
+                  to="/articles/$articleId"
+                  params={{ articleId: article.id }}
                   className="block hover:text-primary transition-colors"
                 >
                   <h4 className="font-medium text-sm line-clamp-2 mb-2">{article.title}</h4>
