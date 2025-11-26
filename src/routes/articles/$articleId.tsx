@@ -6,6 +6,7 @@ import { useComment } from '@/hooks/useComment';
 import { useAuth } from '@/contexts/AuthContext';
 import { MainLayout } from '@/components/Layout/MainLayout';
 import { CommentSection } from '@/components/CommentSection';
+import { LoginPromptDialog } from '@/components/LoginPromptDialog';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -21,9 +22,10 @@ function ArticleDetailPage() {
   const { articleId } = useParams({ from: '/articles/$articleId' });
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { article, isLoading, fetchArticleById, deleteArticle, likeArticle } = useArticle();
+  const { article, isLoading, fetchArticleById, deleteArticle, likeArticle, unlikeArticle } = useArticle();
   const { comments, fetchCommentsByArticleId } = useComment();
   const [isLiked, setIsLiked] = useState(false);
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
 
   useEffect(() => {
     if (articleId) {
@@ -43,6 +45,15 @@ function ArticleDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [articleId]);
 
+  useEffect(() => {
+    // Update isLiked state based on article data
+    if (user && article?.likes) {
+      setIsLiked(article.likes.some((l) => l.userId === user.id));
+    } else {
+      setIsLiked(false);
+    }
+  }, [user, article]);
+
   const handleDelete = async () => {
     if (!confirm('Are you sure you want to delete this article?')) return;
 
@@ -53,8 +64,25 @@ function ArticleDetailPage() {
   };
 
   const handleLike = async () => {
-    await likeArticle(articleId);
-    setIsLiked(!isLiked);
+    if (!user) {
+      setShowLoginDialog(true);
+      return;
+    }
+
+    // Optimistic UI update
+    const prev = isLiked;
+    setIsLiked(!prev);
+
+    try {
+      if (prev) {
+        await unlikeArticle(articleId);
+      } else {
+        await likeArticle(articleId);
+      }
+    } catch (err) {
+      // Rollback on error
+      setIsLiked(prev);
+    }
   };
 
   if (isLoading) {
@@ -176,6 +204,12 @@ function ArticleDetailPage() {
           onCommentUpdate={() => fetchCommentsByArticleId(article.id)}
         />
       </article>
+      
+      <LoginPromptDialog
+        open={showLoginDialog}
+        onOpenChange={setShowLoginDialog}
+        action="like this article"
+      />
     </MainLayout>
   );
 }
